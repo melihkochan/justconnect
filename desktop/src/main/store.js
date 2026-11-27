@@ -6,8 +6,8 @@ const { app } = require('electron');
 const { generateId, normalizeId } = require('./protocol');
 
 // Production default endpoints (can also be changed anytime from Settings -> Ağ)
-const DEFAULT_SERVER_URL = process.env.JUSTCONNECT_SERVER_URL || 'ws://localhost:4850';
-const DEFAULT_WEB_URL = process.env.JUSTCONNECT_WEB_URL || '';
+const DEFAULT_SERVER_URL = process.env.JUSTCONNECT_SERVER_URL || 'wss://justconnect-vbd3.onrender.com';
+const DEFAULT_WEB_URL = process.env.JUSTCONNECT_WEB_URL || 'https://justconnect-web.vercel.app/connect';
 
 class ConfigStore {
   constructor() {
@@ -56,6 +56,17 @@ class ConfigStore {
         };
         if (!/^\d{9}$/.test(String(merged.deviceId || ''))) {
           merged.deviceId = generateId();
+        }
+        // One-time migration from local dev localhost defaults to live public Render + Vercel endpoints
+        if (!merged.migratedPublicV1) {
+          if (!merged.serverUrl || merged.serverUrl === 'ws://localhost:4850') {
+            merged.serverUrl = DEFAULT_SERVER_URL;
+          }
+          if (!merged.webClientUrl) {
+            merged.webClientUrl = DEFAULT_WEB_URL;
+          }
+          merged.migratedPublicV1 = true;
+          this.saveData(merged);
         }
         return merged;
       }

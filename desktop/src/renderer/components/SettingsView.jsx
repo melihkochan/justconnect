@@ -3,8 +3,8 @@ import { Save, KeyRound, Server, Shield, Sliders, FolderOpen, Sun, Moon } from '
 import { BrandLogo } from './BrandLogo';
 
 export function SettingsView({ config, onUpdateConfig, onSetPassword, onReconnectServer, onToast }) {
-  const [serverUrl, setServerUrl] = useState(config.serverUrl || 'ws://localhost:4850');
-  const [webClientUrl, setWebClientUrl] = useState(config.webClientUrl || '');
+  const [serverUrl, setServerUrl] = useState(config.serverUrl || 'wss://justconnect-vbd3.onrender.com');
+  const [webClientUrl, setWebClientUrl] = useState(config.webClientUrl || 'https://justconnect-web.vercel.app/connect');
   const [alias, setAlias] = useState(config.alias || '');
   const [newPassword, setNewPassword] = useState('');
   const [turnUrl, setTurnUrl] = useState(config.customIceServers?.[0]?.urls || '');
@@ -15,13 +15,14 @@ export function SettingsView({ config, onUpdateConfig, onSetPassword, onReconnec
     const customIceServers = turnUrl.trim()
       ? [{ urls: turnUrl.trim(), username: turnUser.trim() || undefined, credential: turnPass.trim() || undefined }]
       : [];
+    const nextServer = serverUrl.trim() || 'wss://justconnect-vbd3.onrender.com';
     await onUpdateConfig({
-      serverUrl: serverUrl.trim() || 'ws://localhost:4850',
+      serverUrl: nextServer,
       webClientUrl: webClientUrl.trim(),
       alias: alias.trim() || config.alias,
       customIceServers
     });
-    onReconnectServer(serverUrl.trim() || 'ws://localhost:4850');
+    onReconnectServer(nextServer);
     onToast('Sunucu ve ağ ayarları kaydedildi.');
   };
 
@@ -76,11 +77,11 @@ export function SettingsView({ config, onUpdateConfig, onSetPassword, onReconnec
           <div className="form-grid">
             <label className="field-col">
               <span>Signaling Sunucu URL (ws:// veya wss://)</span>
-              <input value={serverUrl} onChange={(e) => setServerUrl(e.target.value)} placeholder="wss://justconnect-signal.onrender.com" />
+              <input value={serverUrl} onChange={(e) => setServerUrl(e.target.value)} placeholder="wss://justconnect-vbd3.onrender.com" />
             </label>
             <label className="field-col">
               <span>Web Bağlantı Sitesi (Vercel URL — opsiyonel)</span>
-              <input value={webClientUrl} onChange={(e) => setWebClientUrl(e.target.value)} placeholder="https://justconnect.vercel.app/connect" />
+              <input value={webClientUrl} onChange={(e) => setWebClientUrl(e.target.value)} placeholder="https://justconnect-web.vercel.app/connect" />
             </label>
             <label className="field-col">
               <span>Cihaz Adı (Alias)</span>

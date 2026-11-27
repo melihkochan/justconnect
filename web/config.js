@@ -1,12 +1,11 @@
 /**
  * JustConnect Public Website Configuration (Vercel)
- * Signaling sunucunu Render/Railway/Fly.io/VPS'e attıktan sonra sadece bu 2 satırı güncelle!
+ * Live Production Endpoints — www.melihkochan.com
  */
 window.JUSTCONNECT_CONFIG = {
-  // Örn: 'wss://justconnect-signal.onrender.com' (Yerel test için: 'ws://localhost:4850')
-  SIGNALING_URL: 'ws://localhost:4850',
+  SIGNALING_URL: 'wss://justconnect-vbd3.onrender.com',
 
-  // Windows .exe indirme linki (GitHub Releases veya doğrudan indirme linki)
+  // Windows .exe download links (GitHub Releases)
   WINDOWS_PORTABLE_URL: 'https://github.com/melihkochan/justconnect/releases/latest/download/JustConnect-1.0.0-portable.exe',
   WINDOWS_INSTALLER_URL: 'https://github.com/melihkochan/justconnect/releases/latest/download/JustConnect-1.0.0-setup.exe',
 
