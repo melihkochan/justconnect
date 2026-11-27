@@ -53,24 +53,31 @@ function getDownloadsDir() {
 }
 
 function loadAppIcon(forTray = false) {
-  const candidates = forTray
+  const resIconsDir = process.resourcesPath ? path.join(process.resourcesPath, 'icons') : null;
+  const pngCandidates = forTray
     ? [
+        resIconsDir && path.join(resIconsDir, 'tray.png'),
+        resIconsDir && path.join(resIconsDir, 'icon.png'),
         path.join(__dirname, 'assets', 'tray.png'),
         path.join(__dirname, 'assets', 'icon.png'),
         path.resolve(__dirname, '../../build/icon.png')
-      ]
+      ].filter(Boolean)
     : [
-        path.join(__dirname, 'assets', 'icon.ico'),
+        resIconsDir && path.join(resIconsDir, 'icon.png'),
         path.join(__dirname, 'assets', 'icon.png'),
-        path.resolve(__dirname, '../../build/icon.ico'),
         path.resolve(__dirname, '../../build/icon.png')
-      ];
+      ].filter(Boolean);
 
-  for (const p of candidates) {
-    if (fs.existsSync(p)) {
-      const img = nativeImage.createFromPath(p);
-      if (!img.isEmpty()) return img;
-    }
+  for (const p of pngCandidates) {
+    try {
+      if (fs.existsSync(p)) {
+        // createFromBuffer works reliably both from real disk AND inside app.asar on Windows!
+        const img = nativeImage.createFromBuffer(fs.readFileSync(p));
+        if (!img.isEmpty()) {
+          return img;
+        }
+      }
+    } catch {}
   }
   return nativeImage.createEmpty();
 }

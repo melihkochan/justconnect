@@ -36,6 +36,11 @@
         "from": "native/bin",
         "to": "native/bin",
         "filter": ["**/*"]
+      },
+      {
+        "from": "src/main/assets",
+        "to": "icons",
+        "filter": ["*.png", "*.ico"]
       }
     ],
     "win": {
