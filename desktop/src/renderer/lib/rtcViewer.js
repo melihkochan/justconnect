@@ -36,6 +36,7 @@ export class RtcViewerSession {
 
     this.pc = null;
     this.controlDc = null;
+    this.mouseDc = null;
     this.filesDc = null;
     this.startedAt = Date.now();
     this.statsTimer = null;
@@ -64,6 +65,12 @@ export class RtcViewerSession {
     };
 
     pc.ontrack = (ev) => {
+      try {
+        if (ev.receiver) {
+          if ('playoutDelayHint' in ev.receiver) ev.receiver.playoutDelayHint = 0;
+          if ('jitterBufferTarget' in ev.receiver) ev.receiver.jitterBufferTarget = 0;
+        }
+      } catch {}
       if (ev.streams && ev.streams[0]) {
         this.onStream?.(ev.streams[0]);
       }
@@ -73,6 +80,9 @@ export class RtcViewerSession {
       const dc = ev.channel;
       if (dc.label === 'control') {
         this.controlDc = dc;
+        dc.onmessage = (m) => this._handleControl(m.data);
+      } else if (dc.label === 'mouse') {
+        this.mouseDc = dc;
         dc.onmessage = (m) => this._handleControl(m.data);
       } else if (dc.label === 'files') {
         this.filesDc = dc;
@@ -109,6 +119,10 @@ export class RtcViewerSession {
   }
 
   sendControl(obj) {
+    if ((obj.t === 'mm' || obj.t === 'ping') && this.mouseDc && this.mouseDc.readyState === 'open') {
+      this.mouseDc.send(JSON.stringify(obj));
+      return;
+    }
     if (this.controlDc && this.controlDc.readyState === 'open') {
       this.controlDc.send(JSON.stringify(obj));
     }
@@ -169,9 +183,9 @@ export class RtcViewerSession {
             width = r.frameWidth || 0;
             height = r.frameHeight || 0;
           }
-          if (r.type === 'candidate-pair' && r.state === 'succeeded') {
+          if (r.type === 'candidate-pair' && r.state === 'succeeded' && (r.nominated || r.bytesReceived > 0)) {
             if (typeof r.currentRoundTripTime === 'number') {
-              rtt = Math.round(r.currentRoundTripTime * 1000);
+              rtt = Math.max(1, Math.round(r.currentRoundTripTime * 1000));
             }
             const local = stats.get(r.localCandidateId);
             const remote = stats.get(r.remoteCandidateId);

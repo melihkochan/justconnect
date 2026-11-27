@@ -13,6 +13,7 @@
     targetId: null,
     pc: null,
     controlDc: null,
+    mouseDc: null,
     filesDc: null,
     permissions: { control: true, clipboard: true, files: true, audio: true },
     keyMode: 'smart', // 'smart' | 'raw'
@@ -309,6 +310,12 @@
     };
 
     pc.ontrack = (ev) => {
+      try {
+        if (ev.receiver) {
+          if ('playoutDelayHint' in ev.receiver) ev.receiver.playoutDelayHint = 0;
+          if ('jitterBufferTarget' in ev.receiver) ev.receiver.jitterBufferTarget = 0;
+        }
+      } catch {}
       const video = $('remoteVideo');
       if (ev.streams && ev.streams[0]) {
         video.srcObject = ev.streams[0];
@@ -321,6 +328,9 @@
       const dc = ev.channel;
       if (dc.label === 'control') {
         state.controlDc = dc;
+        dc.onmessage = (m) => handleControlMessage(m.data);
+      } else if (dc.label === 'mouse') {
+        state.mouseDc = dc;
         dc.onmessage = (m) => handleControlMessage(m.data);
       } else if (dc.label === 'files') {
         state.filesDc = dc;
@@ -347,6 +357,10 @@
   }
 
   function sendControl(obj) {
+    if ((obj.t === 'mm' || obj.t === 'ping') && state.mouseDc && state.mouseDc.readyState === 'open') {
+      state.mouseDc.send(JSON.stringify(obj));
+      return;
+    }
     if (state.controlDc && state.controlDc.readyState === 'open') {
       state.controlDc.send(JSON.stringify(obj));
     }
@@ -400,9 +414,9 @@
             fps = Math.round(r.framesPerSecond || 0);
             bytes = r.bytesReceived || 0;
           }
-          if (r.type === 'candidate-pair' && r.state === 'succeeded') {
+          if (r.type === 'candidate-pair' && r.state === 'succeeded' && (r.nominated || r.bytesReceived > 0)) {
             if (typeof r.currentRoundTripTime === 'number') {
-              rtt = Math.round(r.currentRoundTripTime * 1000);
+              rtt = Math.max(1, Math.round(r.currentRoundTripTime * 1000));
             }
             const local = stats.get(r.localCandidateId);
             const remote = stats.get(r.remoteCandidateId);
@@ -640,6 +654,7 @@
       state.pc = null;
     }
     state.controlDc = null;
+    state.mouseDc = null;
     state.filesDc = null;
     $('remoteVideo').srcObject = null;
     $('viewerRoot').classList.add('hidden');

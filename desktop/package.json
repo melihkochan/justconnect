@@ -25,6 +25,7 @@
       "buildResources": "build",
       "output": "release"
     },
+    "afterPack": "./build/afterPack.js",
     "files": [
       "src/main/**/*",
       "dist-renderer/**/*",

@@ -1,9 +1,9 @@
 import { FileTransferManager } from './fileTransfer';
 
 const QUALITY_PRESETS = {
-  ultra: { maxFps: 60, maxBitrate: 7_500_000, scaleDown: 1 },
-  balanced: { maxFps: 30, maxBitrate: 3_500_000, scaleDown: 1 },
-  fast: { maxFps: 24, maxBitrate: 1_300_000, scaleDown: 1.4 }
+  ultra: { maxFps: 60, maxBitrate: 6_500_000, scaleDown: 1 },
+  balanced: { maxFps: 30, maxBitrate: 3_000_000, scaleDown: 1 },
+  fast: { maxFps: 24, maxBitrate: 1_400_000, scaleDown: 1.35 }
 };
 
 export class RtcHostSession {
@@ -37,6 +37,7 @@ export class RtcHostSession {
     this.stream = null;
     this.videoSender = null;
     this.controlDc = null;
+    this.mouseDc = null;
     this.filesDc = null;
     this.displays = [];
     this.activeDisplay = 0;
@@ -87,20 +88,40 @@ export class RtcHostSession {
       const sender = pc.addTrack(track, this.stream);
       if (track.kind === 'video') {
         this.videoSender = sender;
-        try { track.contentHint = 'detail'; } catch {}
+        try { track.contentHint = 'motion'; } catch {}
       }
     }
 
+    // Prefer hardware-accelerated H.264 / low-latency VP8 for minimal encode lag
+    try {
+      const caps = RTCRtpSender.getCapabilities?.('video');
+      if (caps?.codecs?.length) {
+        const sorted = [...caps.codecs].sort((a, b) => {
+          const rank = (m) => (m.mimeType === 'video/H264' ? 0 : m.mimeType === 'video/VP8' ? 1 : m.mimeType === 'video/VP9' ? 2 : 3);
+          return rank(a) - rank(b);
+        });
+        const videoTransceiver = pc.getTransceivers().find((t) => t.sender === this.videoSender);
+        if (videoTransceiver?.setCodecPreferences) {
+          videoTransceiver.setCodecPreferences(sorted);
+        }
+      }
+    } catch {}
+
     await this._applyVideoEncoding(this.quality);
 
-    // Control DataChannel
+    // Control DataChannel (reliable ordered for clicks, keys, clipboard, chat)
     const controlDc = pc.createDataChannel('control', { ordered: true });
     this.controlDc = controlDc;
     controlDc.onopen = () => {
       this._sendMeta();
       this._syncClipboardWatch();
     };
-    controlDc.onmessage = (ev) => this._handleControl(ev.data);
+    controlDc.onmessage = (ev) => this._handleControl(ev.data, controlDc);
+
+    // Unordered, zero-retransmit fast channel for mouse moves & RTT pings (no head-of-line lag!)
+    const mouseDc = pc.createDataChannel('mouse', { ordered: false, maxRetransmits: 0 });
+    this.mouseDc = mouseDc;
+    mouseDc.onmessage = (ev) => this._handleControl(ev.data, mouseDc);
 
     // File Transfer DataChannel
     const filesDc = pc.createDataChannel('files', { ordered: true });
@@ -155,7 +176,7 @@ export class RtcHostSession {
       params.encodings[0].maxBitrate = preset.maxBitrate;
       params.encodings[0].maxFramerate = preset.maxFps;
       params.encodings[0].scaleResolutionDownBy = preset.scaleDown;
-      params.degradationPreference = 'maintain-resolution';
+      params.degradationPreference = 'maintain-framerate';
       await this.videoSender.setParameters(params);
     } catch {}
   }
@@ -167,7 +188,7 @@ export class RtcHostSession {
       const nextStream = await this._captureDisplay(index, false);
       const nextVideo = nextStream.getVideoTracks()[0];
       if (nextVideo && this.videoSender) {
-        try { nextVideo.contentHint = 'detail'; } catch {}
+        try { nextVideo.contentHint = 'motion'; } catch {}
         const oldVideo = this.stream?.getVideoTracks()[0];
         await this.videoSender.replaceTrack(nextVideo);
         if (oldVideo) {
@@ -261,7 +282,7 @@ export class RtcHostSession {
     } catch {}
   }
 
-  _handleControl(raw) {
+  _handleControl(raw, channel = null) {
     let msg;
     try { msg = JSON.parse(raw); } catch { return; }
 
@@ -284,7 +305,10 @@ export class RtcHostSession {
     } else if (msg.t === 'chat' && msg.text) {
       this.onChat?.({ text: msg.text, ts: msg.ts || Date.now(), fromMe: false });
     } else if (msg.t === 'ping') {
-      this._sendControl({ t: 'pong', ts: msg.ts });
+      const targetDc = channel && channel.readyState === 'open' ? channel : this.controlDc;
+      if (targetDc && targetDc.readyState === 'open') {
+        targetDc.send(JSON.stringify({ t: 'pong', ts: msg.ts }));
+      }
     }
   }
 

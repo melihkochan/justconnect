@@ -9,11 +9,21 @@ const {
   shell,
   Tray,
   Menu,
-  nativeImage
+  nativeImage,
+  powerSaveBlocker
 } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
+
+// Prevent Chromium from throttling background/occluded Electron Host renderer
+// (Fixes 1000-4000ms latency spikes & 0 FPS freezes when switching windows!)
+app.commandLine.appendSwitch('disable-renderer-backgrounding');
+app.commandLine.appendSwitch('disable-background-timer-throttling');
+app.commandLine.appendSwitch('disable-backgrounding-occluded-windows');
+if (process.platform === 'win32') {
+  app.setAppUserModelId('com.kochan.justconnect');
+}
 
 const ConfigStore = require('./store');
 const { createInputDriver } = require('./input');
@@ -24,6 +34,7 @@ let tray = null;
 let isQuitting = false;
 let store = null;
 let inputDriver = null;
+let powerBlockerId = null;
 
 // Display & Capture state
 let cachedDisplays = [];
@@ -41,22 +52,27 @@ function getDownloadsDir() {
   return dir;
 }
 
-function buildTrayIcon() {
-  // Crisp inline SVG icon for the system tray (works everywhere without external .ico files)
-  const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 36 36">
-      <defs>
-        <linearGradient id="g" x1="0" y1="0" x2="36" y2="36">
-          <stop offset="0%" stop-color="#06B6D4"/>
-          <stop offset="100%" stop-color="#6366F1"/>
-        </linearGradient>
-      </defs>
-      <rect width="36" height="36" rx="9" fill="url(#g)"/>
-      <path d="M20.5 7.5L11 20H18L15.5 28.5L25 16H18L20.5 7.5Z" fill="#ffffff"/>
-    </svg>
-  `.trim();
-  const dataUrl = `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}`;
-  return nativeImage.createFromDataURL(dataUrl);
+function loadAppIcon(forTray = false) {
+  const candidates = forTray
+    ? [
+        path.join(__dirname, 'assets', 'tray.png'),
+        path.join(__dirname, 'assets', 'icon.png'),
+        path.resolve(__dirname, '../../build/icon.png')
+      ]
+    : [
+        path.join(__dirname, 'assets', 'icon.ico'),
+        path.join(__dirname, 'assets', 'icon.png'),
+        path.resolve(__dirname, '../../build/icon.ico'),
+        path.resolve(__dirname, '../../build/icon.png')
+      ];
+
+  for (const p of candidates) {
+    if (fs.existsSync(p)) {
+      const img = nativeImage.createFromPath(p);
+      if (!img.isEmpty()) return img;
+    }
+  }
+  return nativeImage.createEmpty();
 }
 
 async function enumerateDisplays() {
@@ -277,13 +293,14 @@ function createWindow() {
     frame: false,
     title: 'JustConnect — by Kochan',
     backgroundColor: '#040814',
-    icon: buildTrayIcon(),
+    icon: loadAppIcon(false),
     autoHideMenuBar: true,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
       nodeIntegration: false,
-      sandbox: false
+      sandbox: false,
+      backgroundThrottling: false
     }
   });
 
@@ -310,7 +327,7 @@ function createWindow() {
 
 function createTray() {
   try {
-    tray = new Tray(buildTrayIcon());
+    tray = new Tray(loadAppIcon(true));
     tray.setToolTip('JustConnect — by Kochan');
     const menu = Menu.buildFromTemplate([
       {
@@ -387,7 +404,15 @@ function registerIpc() {
     }
     return true;
   });
-  ipcMain.on('clipboard:watch', (_e, enabled) => setClipboardWatching(Boolean(enabled)));
+  ipcMain.on('clipboard:watch', (_e, enabled) => {
+    setClipboardWatching(Boolean(enabled));
+    if (enabled && powerBlockerId === null) {
+      powerBlockerId = powerSaveBlocker.start('prevent-display-sleep');
+    } else if (!enabled && powerBlockerId !== null) {
+      if (powerSaveBlocker.isStarted(powerBlockerId)) powerSaveBlocker.stop(powerBlockerId);
+      powerBlockerId = null;
+    }
+  });
 
   ipcMain.handle('files:save', (_e, { name, buffer }) => {
     const dir = getDownloadsDir();
