@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JustConnect Web — by Kochan</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="landing" class="landing">
+    <!-- Atmospheric Earth Network Backdrop -->
+    <div class="hero-atmosphere" aria-hidden="true">
+      <img src="./assets/hero-earth.jpg" alt="" class="hero-earth-img" />
+      <div class="hero-earth-scrim"></div>
+    </div>
+
+    <!-- Top Glass Navbar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none">
+            <defs>
+              <linearGradient id="kcMetalWeb" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F8FAFC" />
+                <stop offset="42%" stop-color="#93C5FD" />
+                <stop offset="100%" stop-color="#3B82F6" />
+              </linearGradient>
+              <linearGradient id="kcRingWeb" x1="4" y1="36" x2="60" y2="24" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#06B6D4" />
+                <stop offset="50%" stop-color="#38BDF8" />
+                <stop offset="100%" stop-color="#2563EB" />
+              </linearGradient>
+              <filter id="kcGlowWeb" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="2.4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <ellipse cx="32" cy="34" rx="26" ry="10.5" transform="rotate(-17 32 34)" stroke="url(#kcRingWeb)" stroke-width="2.6" filter="url(#kcGlowWeb)" />
+            <path d="M19 13H26.5V28.5L41.5 13H50.5L34.5 29.8L51.5 51H42.2L29.2 34.4L26.5 37.2V51H19V13Z" fill="url(#kcMetalWeb)" filter="url(#kcGlowWeb)" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">
+            <span class="brand-word">JUSTCONNECT</span>
+            <span class="badge-kochan">BY KOCHAN</span>
+          </div>
+          <div class="brand-sub">Kurulumsuz Tarayıcı İstemcisi · www.melihkochan.com</div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <a href="https://www.melihkochan.com" target="_blank" rel="noopener" class="nav-site-link">
+          www.melihkochan.com ↗
+        </a>
+        <div id="serverStatus" class="status-pill status-connecting">
+          <span class="dot"></span>
+          <span id="serverStatusText">Sunucuya bağlanıyor...</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Control Center Shell -->
+    <main class="web-dashboard">
+      <!-- Hero Row -->
+      <section class="hero-row">
+        <div>
+          <h1 class="hero-title">Hoş Geldin,</h1>
+          <p class="hero-sub">JustConnect Web ile uygulama kurmadan saniyeler içinde uzak bilgisayarlara güvenle bağlanın.</p>
+        </div>
+
+        <div id="heroHealthCard" class="hero-health-card state-connecting">
+          <div>
+            <div class="hh-title-row">
+              <span class="hh-dot"></span>
+              <span id="heroHealthTitle" class="hh-title">Ağ Kontrol Ediliyor...</span>
+            </div>
+            <div id="heroHealthSub" class="hh-sub">Son kontrol: —</div>
+          </div>
+          <div class="hh-visual">
+            <svg class="hh-pulse" viewBox="0 0 84 32" fill="none" aria-hidden="true">
+              <path d="M2 18H19L25 18L30 6L37 27L44 11L50 18H82" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div class="hh-check">✓</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 KPI Cards Row -->
+      <section class="kpi-grid">
+        <div class="glass-card kpi-card">
+          <div class="kpi-body">
+            <div class="kpi-orb orb-blue">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <div>
+              <div class="kpi-label">Ağdaki Cihazlar</div>
+              <div class="kpi-val-row">
+                <span id="kpiPeers" class="kpi-val">—</span>
+                <span class="kpi-delta">Çevrimiçi</span>
+              </div>
+            </div>
+          </div>
+          <svg class="kpi-spark" viewBox="0 0 280 40" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="wSpBlue" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 32 C38 26, 65 15, 102 22 C138 30, 170 18, 204 11 C234 5, 256 15, 280 17 L280 40 L0 40 Z" fill="url(#wSpBlue)"/>
+            <path d="M0 32 C38 26, 65 15, 102 22 C138 30, 170 18, 204 11 C234 5, 256 15, 280 17" stroke="#38BDF8" stroke-width="2" fill="none"/>
+          </svg>
+        </div>
+
+        <div class="glass-card kpi-card">
+          <div class="kpi-body">
+            <div class="kpi-orb orb-emerald">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div>
+              <div class="kpi-label">Aktarım Protokolü</div>
+              <div class="kpi-val-row">
+                <span class="kpi-val kpi-val-md">P2P WebRTC</span>
+                <span class="kpi-delta">DTLS/SRTP</span>
+              </div>
+            </div>
+          </div>
+          <svg class="kpi-spark" viewBox="0 0 280 40" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="wSpGreen" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#10B981" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 34 C42 30, 78 24, 118 18 C156 12, 185 22, 222 9 C248 2, 265 8, 280 12 L280 40 L0 40 Z" fill="url(#wSpGreen)"/>
+            <path d="M0 34 C42 30, 78 24, 118 18 C156 12, 185 22, 222 9 C248 2, 265 8, 280 12" stroke="#10B981" stroke-width="2" fill="none"/>
+          </svg>
+        </div>
+
+        <div class="glass-card kpi-card">
+          <div class="kpi-body">
+            <div class="kpi-orb orb-indigo">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div class="kpi-label">Oturum Limiti</div>
+              <div class="kpi-val-row">
+                <span class="kpi-val kpi-val-md">Sınırsız</span>
+                <span class="kpi-delta">%100 Ücretsiz</span>
+              </div>
+            </div>
+          </div>
+          <svg class="kpi-spark" viewBox="0 0 280 40" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="wSpIndigo" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 33 C45 29, 88 24, 128 26 C165 28, 198 16, 232 9 C252 5, 268 12, 280 15 L280 40 L0 40 Z" fill="url(#wSpIndigo)"/>
+            <path d="M0 33 C45 29, 88 24, 128 26 C165 28, 198 16, 232 9 C252 5, 268 12, 280 15" stroke="#60A5FA" stroke-width="2" fill="none"/>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Main 2-Column Command Grid -->
+      <section class="main-grid">
+        <!-- Left: Remote Connection Card -->
+        <div class="glass-card panel-card connect-panel">
+          <div class="panel-head">
+            <div class="panel-title">
+              <span class="title-accent">⚡</span>
+              <h2>Uzak Bilgisayara Bağlan</h2>
+            </div>
+            <span id="connectPanelBadge" class="badge-pill">Hazır</span>
+          </div>
+
+          <div class="connect-visual-split">
+            <div class="mini-monitor" aria-hidden="true">
+              <div class="mm-bezel">
+                <div class="mm-screen">
+                  <div class="mm-bloom b1"></div>
+                  <div class="mm-bloom b2"></div>
+                  <div class="mm-bloom b3"></div>
+                  <div class="mm-hud"><span class="mm-dot"></span> P2P · 60 FPS</div>
+                </div>
+              </div>
+              <div class="mm-neck"></div>
+              <div class="mm-base"></div>
+            </div>
+
+            <form id="connectForm" class="connect-form">
+              <label class="field">
+                <span>Hedef JustConnect ID (9 Haneli)</span>
+                <input id="targetIdInput" type="text" inputmode="numeric" maxlength="11" placeholder="482 910 337" autocomplete="off" required />
+              </label>
+
+              <label class="field">
+                <span>Görünen Adınız</span>
+                <input id="viewerNameInput" type="text" maxlength="40" placeholder="Örn. Melih (Tarayıcı)" />
+              </label>
+
+              <button id="connectBtn" type="submit" class="btn-electric">
+                <span>▶</span>
+                <span>Uzak Cihaza Bağlan</span>
+              </button>
+            </form>
+          </div>
+
+          <div id="connectStateBox" class="state-box hidden">
+            <div class="spinner"></div>
+            <div class="state-text">
+              <div id="connectStateTitle" class="state-title">Bağlantı isteği gönderildi...</div>
+              <div id="connectStateDesc" class="state-desc">Karşı tarafın onaylaması bekleniyor.</div>
+            </div>
+            <button id="cancelConnectBtn" type="button" class="btn-ghost">İptal</button>
+          </div>
+
+          <div id="passwordBox" class="password-box hidden">
+            <div class="pw-title">Katılımsız Erişim Şifresi (Opsiyonel)</div>
+            <p class="muted small">Karşı bilgisayar şifre ile anında erişime açık. Şifreyi girerek beklemeden bağlanabilirsiniz:</p>
+            <div class="pw-row">
+              <input id="unattendedPwInput" type="password" placeholder="Erişim şifresi..." />
+              <button id="submitPwBtn" type="button" class="btn-electric btn-sm">Şifreyle Gir</button>
+            </div>
+            <div id="pwError" class="error-text hidden"></div>
+          </div>
+
+          <div id="connectError" class="error-banner hidden"></div>
+
+          <!-- Saved Recent IDs in Browser -->
+          <div id="recentWrap" class="recent-wrap hidden">
+            <div class="recent-head">
+              <span>Son Bağlanılan Cihazlar</span>
+              <button id="clearRecentBtn" type="button" class="link-muted">Temizle</button>
+            </div>
+            <div id="recentList" class="recent-pills"></div>
+          </div>
+        </div>
+
+        <!-- Right: Security Summary & Feature Tiles -->
+        <div class="right-stack">
+          <div class="glass-card panel-card">
+            <div class="panel-head">
+              <div class="panel-title">
+                <span class="title-accent">🛡️</span>
+                <h2>Güvenlik Özeti</h2>
+              </div>
+              <span class="badge-pill badge-blue">DTLS/SRTP</span>
+            </div>
+
+            <div class="security-body">
+              <svg class="neon-shield" viewBox="0 0 110 124" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="wShStroke" x1="15" y1="8" x2="95" y2="115" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#38BDF8"/>
+                    <stop offset="55%" stop-color="#3B82F6"/>
+                    <stop offset="100%" stop-color="#1D4ED8"/>
+                  </linearGradient>
+                  <linearGradient id="wShFill" x1="55" y1="10" x2="55" y2="116" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.24"/>
+                    <stop offset="100%" stop-color="#1E3A8A" stop-opacity="0.08"/>
+                  </linearGradient>
+                  <filter id="wShGlow" x="-30%" y="-30%" width="160%" height="160%">
+                    <feGaussianBlur stdDeviation="4.5" result="blur"/>
+                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                  </filter>
+                </defs>
+                <path d="M55 10L95 26V58C95 85 78 104 55 114C32 104 15 85 15 58V26L55 10Z" fill="url(#wShFill)" stroke="url(#wShStroke)" stroke-width="3.4" filter="url(#wShGlow)"/>
+                <path d="M38 61L50 73L74 47" stroke="#60A5FA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#wShGlow)"/>
+              </svg>
+
+              <div class="sec-list">
+                <div class="sec-item"><span class="sec-ok">✓</span><span>Uçtan uca şifreli P2P görüntü ve kontrol</span></div>
+                <div class="sec-item"><span class="sec-ok">✓</span><span>Onay penceresi veya HMAC-SHA256 şifre</span></div>
+                <div class="sec-item"><span class="sec-ok">✓</span><span>Sunucu ekran görüntünüzü asla görmez</span></div>
+                <div class="sec-item"><span class="sec-ok">✓</span><span>Süre kısıtlaması ve reklam yok</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card panel-card">
+            <div class="panel-head">
+              <div class="panel-title">
+                <span class="title-accent">✨</span>
+                <h2>Tarayıcı Yetenekleri</h2>
+              </div>
+            </div>
+
+            <div class="cap-grid">
+              <div class="cap-tile tile-cyan">
+                <div class="cap-ico">🖥️</div>
+                <strong>Çoklu Monitör</strong>
+                <span>Canlı ekran geçişi</span>
+              </div>
+              <div class="cap-tile tile-violet">
+                <div class="cap-ico">📁</div>
+                <strong>Dosya Transferi</strong>
+                <span>P2P sürükle-bırak</span>
+              </div>
+              <div class="cap-tile tile-emerald">
+                <div class="cap-ico">🔊</div>
+                <strong>Sistem Sesi</strong>
+                <span>Gerçek zamanlı akış</span>
+              </div>
+              <div class="cap-tile tile-amber">
+                <div class="cap-ico">⌨️</div>
+                <strong>TR Klavye &amp; Pano</strong>
+                <span>Akıllı &amp; Oyun modu</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>JustConnect by Kochan · <a href="https://www.melihkochan.com" target="_blank" rel="noopener">www.melihkochan.com</a> · v1.0.0</span>
+    </footer>
+  </div>
+
+  <!-- ACTIVE REMOTE VIEWER -->
+  <div id="viewerRoot" class="viewer-root hidden">
+    <div class="viewer-toolbar">
+      <div class="tb-left">
+        <span class="tb-brand">JUSTCONNECT</span>
+        <span id="remoteHostLabel" class="tb-host">—</span>
+        <span id="statsBadge" class="tb-stats">— ms · — fps</span>
+      </div>
+
+      <div class="tb-center">
+        <select id="monitorSelect" class="tb-select" title="Monitör Seç"></select>
+        <select id="qualitySelect" class="tb-select" title="Görüntü Kalitesi">
+          <option value="balanced">Dengeli (30fps)</option>
+          <option value="ultra">Ultra (60fps)</option>
+          <option value="fast">Hızlı (720p)</option>
+        </select>
+        <button id="keyModeBtn" class="tb-btn" title="Klavye Modu">Klavye: Akıllı</button>
+        <button id="audioBtn" class="tb-btn active" title="Sesi Aç/Kapat">Ses: Açık</button>
+        <button id="clipBtn" class="tb-btn" title="Panoyu Gönder">Pano Gönder</button>
+        <button id="filesToggleBtn" class="tb-btn" title="Dosya Transferi">Dosyalar</button>
+        <button id="chatToggleBtn" class="tb-btn" title="Sohbet">Sohbet</button>
+        <button id="fitBtn" class="tb-btn" title="Sığdır / Orjinal">Sığdır</button>
+        <button id="fullscreenBtn" class="tb-btn" title="Tam Ekran">Tam Ekran</button>
+      </div>
+
+      <div class="tb-right">
+        <button id="disconnectBtn" class="tb-btn tb-danger">Bağlantıyı Kes</button>
+      </div>
+    </div>
+
+    <div id="viewportWrap" class="viewport-wrap" tabindex="0">
+      <video id="remoteVideo" autoplay playsinline></video>
+      <div id="viewOnlyBanner" class="view-only-pill hidden">Sadece İzleme Modu (Kontrol Kapalı)</div>
+    </div>
+
+    <!-- Side Drawer: Files -->
+    <aside id="filesDrawer" class="drawer hidden">
+      <div class="drawer-head">
+        <h3>Dosya Transferi (P2P)</h3>
+        <button id="closeFilesBtn" class="icon-close">✕</button>
+      </div>
+      <div class="drawer-body">
+        <label class="dropzone" id="fileDropzone">
+          <input id="fileInput" type="file" multiple hidden />
+          <span>Dosya seçin veya buraya sürükleyin</span>
+        </label>
+        <div id="transferList" class="transfer-list"></div>
+      </div>
+    </aside>
+
+    <!-- Side Drawer: Chat -->
+    <aside id="chatDrawer" class="drawer hidden">
+      <div class="drawer-head">
+        <h3>Oturum Sohbeti</h3>
+        <button id="closeChatBtn" class="icon-close">✕</button>
+      </div>
+      <div id="chatMessages" class="chat-messages"></div>
+      <form id="chatForm" class="chat-form">
+        <input id="chatInput" type="text" placeholder="Mesaj yaz..." autocomplete="off" />
+        <button type="submit" class="btn-electric btn-sm">Gönder</button>
+      </form>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="./app.js"></script>
+</body>
+</html>

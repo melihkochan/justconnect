@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JustConnect by Kochan — Sınırsız &amp; Ücretsiz Uzaktan Masaüstü</title>
+  <meta name="description" content="Süre sınırı yok, ticari kullanım uyarısı yok. JustConnect by Kochan ile P2P uçtan uca şifreli, hızlı ve ücretsiz uzaktan bağlantı kurun." />
+  <link rel="stylesheet" href="./landing.css" />
+</head>
+<body>
+  <div class="page-bg">
+    <!-- Atmospheric Earth Network Backdrop -->
+    <div class="hero-atmosphere" aria-hidden="true">
+      <img src="./assets/hero-earth.jpg" alt="" class="hero-earth-img" />
+      <div class="hero-earth-scrim"></div>
+    </div>
+
+    <!-- Navbar -->
+    <header class="nav-bar">
+      <a href="/" class="nav-brand">
+        <svg class="nav-logo" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="lnMetal" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F8FAFC" />
+              <stop offset="45%" stop-color="#93C5FD" />
+              <stop offset="100%" stop-color="#3B82F6" />
+            </linearGradient>
+            <linearGradient id="lnRing" x1="4" y1="36" x2="60" y2="24" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#06B6D4" />
+              <stop offset="100%" stop-color="#2563EB" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="32" cy="34" rx="26" ry="10.5" transform="rotate(-17 32 34)" stroke="url(#lnRing)" stroke-width="2.6" />
+          <path d="M19 13H26.5V28.5L41.5 13H50.5L34.5 29.8L51.5 51H42.2L29.2 34.4L26.5 37.2V51H19V13Z" fill="url(#lnMetal)" />
+        </svg>
+        <div>
+          <div class="nav-title">JUSTCONNECT <span class="nav-pill">BY KOCHAN</span></div>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#ozellikler">Özellikler</a>
+        <a href="#karsilastirma">Neden JustConnect?</a>
+        <a href="#indir">İndir</a>
+        <a href="https://www.melihkochan.com" target="_blank" rel="noopener">melihkochan.com ↗</a>
+      </nav>
+
+      <div class="nav-cta">
+        <a href="/connect" class="btn-outline">Tarayıcıdan Bağlan</a>
+        <a href="#indir" class="btn-glow">Ücretsiz İndir</a>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <main class="container">
+      <section class="hero">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          <span>v1.0.0 Yayında · Süre Sınırı &amp; Ticari Kilit Yok</span>
+        </div>
+
+        <h1 class="hero-h1">
+          Süre doldu uyarısına son.<br />
+          <span class="grad-text">Sadece Bağlan.</span>
+        </h1>
+
+        <p class="hero-desc">
+          <strong>JustConnect by Kochan</strong>; her bilgisayara özel 9 haneli ID, DTLS/SRTP uçtan uca P2P şifreleme,
+          60 FPS çoklu monitör desteği, sistem sesi, pano ve dosya transferi sunan tamamen özgür uzaktan masaüstü aracı.
+        </p>
+
+        <div class="hero-actions">
+          <a id="downloadPortableBtn" href="#indir" class="btn-glow btn-lg">
+            <span>⬇</span>
+            <span>Windows İçin İndir (.exe)</span>
+            <span class="btn-tag">Taşınabilir</span>
+          </a>
+          <a href="/connect" class="btn-outline btn-lg">
+            <span>🌐</span>
+            <span>Kurulumsuz Web İstemcisi</span>
+          </a>
+        </div>
+
+        <!-- Quick ID Jump straight to Web Viewer -->
+        <form id="heroJumpForm" class="hero-quick-connect">
+          <span class="hqc-label">Birinde JustConnect açık mı?</span>
+          <input id="heroIdInput" type="text" inputmode="numeric" maxlength="11" placeholder="482 910 337" autocomplete="off" />
+          <button type="submit" class="btn-glow btn-sm">▶ Hemen Bağlan</button>
+        </form>
+
+        <!-- Stylized App Control Center Mockup Preview -->
+        <div class="showcase-frame">
+          <div class="sf-topbar">
+            <div class="sf-dots"><span></span><span></span><span></span></div>
+            <div class="sf-url">JustConnect Desktop · by Kochan</div>
+            <div class="sf-live"><span class="pulse-dot"></span> P2P Şifreli</div>
+          </div>
+          <div class="sf-grid">
+            <div class="sf-kpi">
+              <div class="sf-kpi-label">BENZERSİZ KİMLİK</div>
+              <div class="sf-kpi-val mono">482 910 337</div>
+              <div class="sf-kpi-sub">Her bilgisayara otomatik özel 9 haneli ID</div>
+            </div>
+            <div class="sf-kpi">
+              <div class="sf-kpi-label">ŞİFRELEME &amp; GECİKME</div>
+              <div class="sf-kpi-val">DTLS / SRTP</div>
+              <div class="sf-kpi-sub">Doğrudan P2P WebRTC · 60 FPS akıcı kontrol</div>
+            </div>
+            <div class="sf-kpi">
+              <div class="sf-kpi-label">KULLANIM LİMİTİ</div>
+              <div class="sf-kpi-val text-green">∞ Sınırsız</div>
+              <div class="sf-kpi-sub">Oturumdan atma yok, bekleme sayacı yok</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURES -->
+      <section id="ozellikler" class="section">
+        <div class="sec-head">
+          <span class="sec-eyebrow">ÖZELLİKLER</span>
+          <h2>Profesyonel Kontrol Merkezi, Sıfır Karmaşa</h2>
+        </div>
+
+        <div class="feat-grid">
+          <div class="glass-card feat-card">
+            <div class="f-ico ico-cyan">⚡</div>
+            <h3>9 Haneli Özel ID</h3>
+            <p>Uygulamayı açan her bilgisayar otomatik olarak kendine ait kalıcı bir 9 haneli JustConnect ID alır. Kopyala, paylaş, bağlan.</p>
+          </div>
+          <div class="glass-card feat-card">
+            <div class="f-ico ico-blue">🛡️</div>
+            <h3>Uçtan Uca P2P Şifreleme</h3>
+            <p>Görüntü, ses, klavye ve dosyalar WebRTC DTLS/SRTP ile iki cihaz arasında doğrudan şifreli akar. Sunucu verinizi asla görmez.</p>
+          </div>
+          <div class="glass-card feat-card">
+            <div class="f-ico ico-emerald">🖥️</div>
+            <h3>Çoklu Monitör &amp; DPI Uyumlu</h3>
+            <p>Çift/üçlü ekranlarda tek tıkla monitör geçişi ve Per-Monitor DPI duyarlı native Windows fare kontrolü.</p>
+          </div>
+          <div class="glass-card feat-card">
+            <div class="f-ico ico-violet">📁</div>
+            <h3>Sürükle-Bırak Dosya &amp; Pano</h3>
+            <p>Dosyaları pencereye sürükleyip P2P olarak saniyeler içinde gönderin; kopyala-yapıştır panonuzu çift yönlü paylaşın.</p>
+          </div>
+          <div class="glass-card feat-card">
+            <div class="f-ico ico-amber">🔑</div>
+            <h3>Katılımsız Erişim Şifresi</h3>
+            <p>Bilgisayarın başında yokken HMAC-SHA256 korumalı şifrenle anında bağlan; başındayken tek tıkla Kabul Et / Reddet.</p>
+          </div>
+          <div class="glass-card feat-card">
+            <div class="f-ico ico-cyan">🌐</div>
+            <h3>Tarayıcıdan Bağlanma</h3>
+            <p>Karşı tarafta uygulama kurulu olmasa bile tek bir link paylaşarak Chrome, Edge veya telefondan anında bağlanabilirler.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMPARISON -->
+      <section id="karsilastirma" class="section">
+        <div class="sec-head">
+          <span class="sec-eyebrow">NEDEN JUSTCONNECT?</span>
+          <h2>"Çok Kullandın" Diyip Oturumdan Atmayan Tek Çözüm</h2>
+        </div>
+
+        <div class="glass-card compare-table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Özellik</th>
+                <th class="col-jc">JustConnect by Kochan</th>
+                <th>AnyDesk / TeamViewer (Ücretsiz)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Oturum Süre Sınırı</td>
+                <td class="col-jc ok">✓ Sınırsız</td>
+                <td class="bad">✕ Süre dolunca oturumdan atar</td>
+              </tr>
+              <tr>
+                <td>Ticari Kullanım Kilidi &amp; Bekleme Sayacı</td>
+                <td class="col-jc ok">✓ Asla yok</td>
+                <td class="bad">✕ Sık sık kilit &amp; bekleme ekranı</td>
+              </tr>
+              <tr>
+                <td>Tarayıcıdan Kurulumsuz Bağlanma</td>
+                <td class="col-jc ok">✓ Dahili Web İstemcisi</td>
+                <td class="bad">✕ Kısıtlı / Ücretli</td>
+              </tr>
+              <tr>
+                <td>Uçtan Uca P2P Şifreleme</td>
+                <td class="col-jc ok">✓ DTLS / SRTP</td>
+                <td>✓ Var</td>
+              </tr>
+              <tr>
+                <td>Kendi Sunucunu Barındırma (Self-Host)</td>
+                <td class="col-jc ok">✓ %100 Açık &amp; Özgür</td>
+                <td class="bad">✕ Kapalı ekosistem</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- DOWNLOAD SECTION -->
+      <section id="indir" class="section">
+        <div class="glass-card download-cta">
+          <div class="dl-copy">
+            <span class="sec-eyebrow">HEMEN BAŞLA</span>
+            <h2>JustConnect Masaüstü İndir</h2>
+            <p>Windows 10 &amp; 11 (64-bit) uyumlu. Taşınabilir sürüm kurulum gerektirmez — indirip çift tıklaman yeterli!</p>
+          </div>
+          <div class="dl-buttons">
+            <a id="dlPortableCard" href="#" class="btn-glow btn-lg">
+              <span>⬇</span>
+              <span>Taşınabilir (.exe)</span>
+            </a>
+            <a id="dlInstallerCard" href="#" class="btn-outline btn-lg">
+              <span>📦</span>
+              <span>Kurulum Sürümü (Setup)</span>
+            </a>
+            <a href="/connect" class="btn-outline btn-lg">
+              <span>🌐</span>
+              <span>Tarayıcıdan Aç</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>JustConnect by Kochan · <a href="https://www.melihkochan.com" target="_blank" rel="noopener">www.melihkochan.com</a></div>
+      <div class="footer-note">Sınırsız · Reklamsız · Uçtan Uca Şifreli</div>
+    </footer>
+  </div>
+
+  <script src="./config.js"></script>
+  <script>
+    (function () {
+      const cfg = window.JUSTCONNECT_CONFIG || {};
+      if (cfg.WINDOWS_PORTABLE_URL) {
+        document.getElementById('downloadPortableBtn').href = cfg.WINDOWS_PORTABLE_URL;
+        document.getElementById('dlPortableCard').href = cfg.WINDOWS_PORTABLE_URL;
+      }
+      if (cfg.WINDOWS_INSTALLER_URL) {
+        document.getElementById('dlInstallerCard').href = cfg.WINDOWS_INSTALLER_URL;
+      }
+
+      const idInput = document.getElementById('heroIdInput');
+      idInput.addEventListener('input', (e) => {
+        const d = e.target.value.replace(/[^0-9]/g, '').slice(0, 9);
+        e.target.value = d.replace(/(\d{3})(?=\d)/g, '$1 ');
+      });
+
+      document.getElementById('heroJumpForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const digits = idInput.value.replace(/[^0-9]/g, '');
+        if (digits.length === 9) {
+          location.href = '/connect?id=' + digits;
+        } else {
+          location.href = '/connect';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

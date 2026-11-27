@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+server/node_modules/
+desktop/node_modules/
+
+# Build & Release outputs (.exe files go to GitHub Releases, not git commits!)
+desktop/dist-renderer/
+desktop/release/
+desktop/native/bin/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.env
+.env.local
